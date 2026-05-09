@@ -1,0 +1,35 @@
+services:
+  api:
+    build: ./api
+    container_name: kev-api
+    restart: unless-stopped
+    environment:
+      KEV_DB_PATH: /app/data/kev.sqlite
+      KEV_NVD_API_KEY: ${KEV_NVD_API_KEY:-}
+      KEV_VULNCHECK_API_KEY: ${KEV_VULNCHECK_API_KEY:-}
+      KEV_REFRESH_CRON_DAY: ${KEV_REFRESH_CRON_DAY:-1}
+      KEV_REFRESH_CRON_HOUR: ${KEV_REFRESH_CRON_HOUR:-3}
+    volumes:
+      - ./data:/app/data
+    expose:
+      - "8000"
+    networks:
+      - kev
+
+  web:
+    build: ./web
+    container_name: kev-web
+    restart: unless-stopped
+    environment:
+      API_BASE_URL: http://api:8000
+      NODE_ENV: production
+    depends_on:
+      - api
+    ports:
+      - "127.0.0.1:${KEV_WEB_PORT:-3000}:3000"
+    networks:
+      - kev
+
+networks:
+  kev:
+    driver: bridge

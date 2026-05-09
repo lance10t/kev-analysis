@@ -1,0 +1,23 @@
+# env
+.env
+.env.local
+
+# data
+data/
+api/data/
+
+# python
+api/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# node
+web/node_modules/
+web/.next/
+web/out/
+
+# editors
+.vscode/
+.idea/
+.DS_Store
